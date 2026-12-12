@@ -451,22 +451,35 @@
       flex: none;
       display: flex;
       align-items: center;
-      padding: 18px 30px;
+      justify-content: center;
+      width: 200px;
+      height: 112px;
       margin-right: 14px;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 999px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(16px, 2vw, 22px);
-      font-weight: 600;
-      letter-spacing: -0.3px;
-      color: var(--muted);
-      white-space: nowrap;
-      transition: color 0.3s, border-color 0.3s;
+      padding: 18px 26px;
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.025);
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .client img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      opacity: 0.85;
+      transition: opacity 0.3s;
+      -webkit-user-drag: none;
+      user-select: none;
     }
 
     .client:hover {
-      color: var(--text);
-      border-color: rgba(255,255,255,0.4);
+      border-color: rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .client:hover img {
+      opacity: 1;
     }
 
     @keyframes marquee-left {
@@ -489,8 +502,11 @@
       }
 
       .client {
-        padding: 13px 22px;
+        width: 150px;
+        height: 86px;
+        padding: 14px 18px;
         margin-right: 10px;
+        border-radius: 14px;
       }
     }
 
@@ -647,11 +663,11 @@
     document.getElementById('year').textContent =
       new Date().getFullYear();
 
-    /* CLIENTS — edit the names here. Row 1 & 3 move left, row 2 moves right. */
+    /* CLIENTS — logo file names (images/clients/NAME.png). Row 1 & 3 move left, row 2 moves right. */
     const clientRows = [
-      ['Hydrating The 974', 'SOQOTRA', 'HUES Graphics', 'Joy Makers', 'Seha Track', 'SHADE Perfumes', 'SARD', 'EcoLuxia', 'Details by M', 'AlJoudi Wellness Spa'],
-      ['Roshdy', 'Lohom Masr', 'LYFTD', 'KICKERS Academy', 'FRAMEZ', 'D Home', 'COFFEISTA', 'BAKE', 'BLISS'],
-      ['World Education', 'SCRUMCHUS', 'ROYALE NOIR', 'Penguin', 'La Vita Twin', 'Hussein Youssef', 'DOMARO', 'CHEESE IT', 'AJINA Bakery']
+      ['hydrating-the-974', 'soqotra', 'al-farid-hospital', 'hues', 'joy-makers', 'seha-track', 'shade-perfumes', 'carfection', 'sard', 'ecoluxia', 'details-by-m', 'aljoudi-wellness-spa', 'doha-healthcare', 'kickers-academy', 'gold-emblem', 'umami-sushi'],
+      ['bliss', 'coffeista', 'hakima', 'framez', 'world-education', 'ironmist', 'lohom', 'capital', 'harry-v', 'jarzeem-realty', '6am-espresso', 'hussein-youssef', 'gusto-italiano', 'naam', 'code-crafter'],
+      ['scrumchus', 'royale-noir', 'la-vita-twin', 'ajina-bakery', 'shake-and-go', 'high-protein', 'cs-marine', 'wow-bus', 'yarnista', 'oz-pure', 'decoration', 'united-architects', 'al-mohtaref', 'bukshisha', 'logo-m']
     ];
 
     const MARQUEE_SPEED = 45; // pixels per second — same for all rows
@@ -665,10 +681,14 @@
 
         const makeSet = () => {
           const set = document.createDocumentFragment();
-          names.forEach(name => {
-            const item = document.createElement('span');
+          names.forEach(slug => {
+            const item = document.createElement('div');
             item.className = 'client';
-            item.textContent = name;
+            const img = document.createElement('img');
+            img.src = 'images/clients/' + slug + '.png';
+            img.alt = slug.replace(/-/g, ' ') + ' logo';
+            img.draggable = false;
+            item.appendChild(img);
             set.appendChild(item);
           });
           return set;
